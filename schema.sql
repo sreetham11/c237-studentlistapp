@@ -1,0 +1,10 @@
+CREATE DATABASE IF NOT EXISTS c237_studentlistapp;
+USE c237_studentlistapp;
+
+CREATE TABLE IF NOT EXISTS student (
+  studentId INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(200) NOT NULL,
+  dob DATE NOT NULL,
+  contact VARCHAR(10) NOT NULL,
+  image VARCHAR(1000) NOT NULL
+);

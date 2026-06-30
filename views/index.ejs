@@ -1,0 +1,67 @@
+<%- include('partials/header') %>
+
+<div class="row mb-4 align-items-center">
+  <div class="col-md-6">
+    <h2 class="fw-bold mb-0">Registered Students</h2>
+    <p class="text-muted mb-0">List of all active student records in the system</p>
+  </div>
+  <div class="col-md-6 text-md-end mt-3 mt-md-0">
+    <a href="/addStudent" class="btn btn-gradient px-4 py-2 rounded-pill shadow-sm">
+      + Add New Student
+    </a>
+  </div>
+</div>
+
+<% if (students.length === 0) { %>
+  <div class="card p-5 text-center shadow-sm">
+    <div class="fs-1 text-muted mb-3">📂</div>
+    <h4>No Students Found</h4>
+    <p class="text-muted">The student list is currently empty. Get started by adding a student record.</p>
+    <div class="mt-2">
+      <a href="/addStudent" class="btn btn-gradient px-4 rounded-pill">Add Student</a>
+    </div>
+  </div>
+<% } else { %>
+  <div class="table-container p-3">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th scope="col" style="width: 20%">Photo</th>
+            <th scope="col">Name</th>
+            <th scope="col">Date of Birth</th>
+            <th scope="col">Contact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% students.forEach(student => { %>
+            <tr>
+              <td>
+                <div style="width: 100px;">
+                  <img src="<%= student.image %>" 
+                       alt="<%= student.name %>" 
+                       class="img-fluid rounded" 
+                       style="aspect-ratio: 1/1; object-fit: cover; width: 100%;"
+                       onerror="this.onerror=null; this.src='https://placehold.co/100x100?text=No+Image';">
+                </div>
+              </td>
+              <td>
+                <a href="/student/<%= student.studentId %>" class="fw-semibold text-decoration-none text-primary fs-5">
+                  <%= student.name %>
+                </a>
+              </td>
+              <td>
+                <%= formatDate(student.dob) %>
+              </td>
+              <td>
+                <span class="badge bg-secondary px-3 py-2 rounded-pill fs-7"><%= student.contact %></span>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+<% } %>
+
+<%- include('partials/footer') %>

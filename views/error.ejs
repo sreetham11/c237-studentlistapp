@@ -1,0 +1,23 @@
+<%- include('partials/header') %>
+
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <div class="card border-danger border-top border-4 shadow-sm p-4 text-center">
+      <div class="fs-1 text-danger mb-3">⚠️</div>
+      <h3 class="fw-bold"><%= title %></h3>
+      <p class="text-muted"><%= message %></p>
+      
+      <% if (error) { %>
+        <div class="alert alert-light border text-start overflow-auto" style="max-height: 200px; font-family: monospace; font-size: 0.9rem;">
+          <%= error %>
+        </div>
+      <% } %>
+      
+      <div class="mt-3">
+        <a href="/" class="btn btn-gradient px-4 rounded-pill">Back to Home</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
